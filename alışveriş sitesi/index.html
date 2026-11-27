@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ModaButik | Dış Giyim</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         ÜST MENÜ
+    ========================== -->
+
+    <div class="top-menu">
+
+        <div class="top-left">
+            <a href="#">Yardım & Destek</a>
+            <a href="#" class="orange-menu">Toptan Satış</a>
+        </div>
+
+        <div class="top-right">
+            <a href="#">🇹🇷 Türkçe - TL</a>
+            <a href="#" class="login">◯ Giriş yap veya Üye ol</a>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ANA HEADER
+    ========================== -->
+
+    <header>
+
+        <!-- Logo -->
+        <div class="logo">
+            moda<span>*</span>
+        </div>
+
+
+        <!-- Arama -->
+        <div class="search">
+
+            <span>⌕</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Ürün, Marka veya Kategorileri Arayın"
+            >
+
+        </div>
+
+
+        <!-- Favori / Sepet -->
+        <div class="header-buttons">
+
+            <button onclick="showFavorites()">
+                <span class="icon">♡</span>
+                <small>Favoriler</small>
+                <b id="favoriteCount">0</b>
+            </button>
+
+            <button onclick="openCart()">
+                <span class="icon">♧</span>
+                <small>Sepetim</small>
+                <b id="cartCount">0</b>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         KATEGORİ MENÜSÜ
+    ========================== -->
+
+    <nav class="categories">
+
+        <a href="#" onclick="categoryFilter('all')">En Yeniler</a>
+
+        <a href="#" onclick="categoryFilter('Elbise')">Elbise</a>
+
+        <a href="#" onclick="categoryFilter('Abiye')">Abiye</a>
+
+        <a href="#" onclick="categoryFilter('Giyim')">Giyim</a>
+
+        <a href="#" onclick="categoryFilter('Başörtüsü')">
+            Başörtüsü
+        </a>
+
+        <a href="#" onclick="categoryFilter('Plaj Giyim')">
+            Plaj Giyim
+        </a>
+
+        <a href="#" onclick="categoryFilter('Büyük Beden')">
+            Büyük Beden
+        </a>
+
+        <a href="#">Aksesuar&Koz...</a>
+
+        <a href="#">Ayakkabı&Ça...</a>
+
+        <a href="#">Çocuk</a>
+
+        <a href="#">Markalar</a>
+
+        <a class="sale" href="#" onclick="showSale()">
+            Fırsat
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+         ANA İÇERİK
+    ========================== -->
+
+    <main>
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+            <span>Anasayfa</span>
+            <span>›</span>
+            <span>Dış Giyim</span>
+        </div>
+
+
+        <!-- Başlık -->
+
+        <div class="page-title">
+
+            <h1>Dış Giyim</h1>
+
+            <p id="productCount">
+                12 ürün gösteriliyor
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             FİLTRELER
+        ========================== -->
+
+        <div class="filters">
+
+            <select id="categorySelect">
+                <option value="all">Kategori</option>
+                <option value="Giyim">Giyim</option>
+                <option value="Elbise">Elbise</option>
+                <option value="Büyük Beden">Büyük Beden</option>
+            </select>
+
+
+            <select id="sizeSelect">
+
+                <option value="all">Beden</option>
+
+                <option value="S">S</option>
+
+                <option value="M">M</option>
+
+                <option value="L">L</option>
+
+                <option value="XL">XL</option>
+
+            </select>
+
+
+            <select id="colorSelect">
+
+                <option value="all">Renk</option>
+
+                <option value="Siyah">Siyah</option>
+
+                <option value="Gri">Gri</option>
+
+                <option value="Yeşil">Yeşil</option>
+
+                <option value="Bej">Bej</option>
+
+            </select>
+
+
+            <select id="brandSelect">
+
+                <option value="all">Marka</option>
+
+                <option value="Neways">Neways</option>
+
+                <option value="Benin">Benin</option>
+
+                <option value="Kadeem Giyim">
+                    Kadeem Giyim
+                </option>
+
+                <option value="Laliva">Laliva</option>
+
+            </select>
+
+
+            <select id="fabricSelect">
+
+                <option value="all">Kumaş</option>
+
+                <option value="Pamuk">Pamuk</option>
+
+                <option value="Viskon">Viskon</option>
+
+                <option value="Polyester">Polyester</option>
+
+            </select>
+
+
+            <select id="featureSelect">
+
+                <option value="all">Özellik</option>
+
+                <option value="İndirimli">İndirimli</option>
+
+                <option value="Yeni">Yeni</option>
+
+            </select>
+
+
+            <!-- Sıralama -->
+
+            <div class="sort">
+
+                <strong>Sırala</strong>
+
+                <select id="sortSelect">
+
+                    <option value="default">
+                        Editör Seçimi
+                    </option>
+
+                    <option value="low">
+                        Fiyat: Düşükten Yükseğe
+                    </option>
+
+                    <option value="high">
+                        Fiyat: Yüksekten Düşüğe
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             ÜRÜNLER
+        ========================== -->
+
+        <section
+            class="products"
+            id="productList"
+        ></section>
+
+
+        <!-- Ürün bulunamadı -->
+
+        <div
+            id="empty"
+            class="empty"
+        >
+
+            <h2>Ürün bulunamadı</h2>
+
+            <p>
+                Arama veya filtreleri değiştirerek tekrar deneyin.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         SEPET
+    ========================== -->
+
+    <div
+        class="cart-background"
+        id="cartBackground"
+        onclick="closeCart()"
+    ></div>
+
+
+    <div
+        class="cart"
+        id="cart"
+    >
+
+        <div class="cart-header">
+
+            <h2>Sepetim</h2>
+
+            <button onclick="closeCart()">×</button>
+
+        </div>
+
+
+        <div
+            id="cartProducts"
+            class="cart-products"
+        ></div>
+
+
+        <div class="cart-bottom">
+
+            <div>
+
+                <span>Toplam</span>
+
+                <strong id="totalPrice">
+                    0 TL
+                </strong>
+
+            </div>
+
+            <button onclick="checkout()">
+                Sepete Git
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ÜRÜN DETAY
+    ========================== -->
+
+    <div
+        class="modal-background"
+        id="modalBackground"
+        onclick="closeProduct()"
+    >
+
+        <div
+            class="product-modal"
+            onclick="event.stopPropagation()"
+        >
+
+            <button
+                class="close-modal"
+                onclick="closeProduct()"
+            >
+                ×
+            </button>
+
+
+            <img
+                id="modalImage"
+                src=""
+                alt=""
+            >
+
+
+            <div class="modal-info">
+
+                <span id="modalBrand"></span>
+
+                <h2 id="modalName"></h2>
+
+                <p id="modalDescription"></p>
+
+                <h3 id="modalPrice"></h3>
+
+
+                <label>Beden</label>
+
+                <select id="modalSize">
+
+                    <option>S</option>
+
+                    <option>M</option>
+
+                    <option>L</option>
+
+                    <option>XL</option>
+
+                </select>
+
+
+                <button
+                    class="add-button"
+                    onclick="addModalProduct()"
+                >
+                    Sepete Ekle
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div>
+
+            <h3>ModaButik</h3>
+
+            <p>
+                Modern ve şık tesettür giyim.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Müşteri Hizmetleri</h3>
+
+            <p>Yardım</p>
+
+            <p>İletişim</p>
+
+            <p>Sipariş Takibi</p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Bilgi</h3>
+
+            <p>Hakkımızda</p>
+
+            <p>Gizlilik</p>
+
+            <p>Kullanım Koşulları</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
